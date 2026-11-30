@@ -447,8 +447,8 @@
             <i class="fa-solid fa-file-excel"></i>
             <span>Télécharger l'Audit Complet (Excel / CSV)</span>
           </button>
-          <button onclick="resetAllVotesData()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition flex items-center gap-1.5 shadow-sm" title="Effacer les votes de test">
-            <i class="fa-solid fa-trash-can"></i>
+          <button onclick="requestResetVotesWithPin()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs transition flex items-center gap-1.5 shadow-sm" title="Action verrouillée par code PIN">
+            <i class="fa-solid fa-lock"></i>
             <span>Réinitialiser les votes tests</span>
           </button>
           <button onclick="lockAdminSession()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center gap-1.5">
@@ -707,7 +707,12 @@
   <div id="pin-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl border border-slate-200 text-center space-y-4 relative overflow-hidden">
       <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-ce-lightred to-amber-50 text-ce-red mx-auto flex items-center justify-center text-2xl font-bold border border-ce-red/20 shadow-inner">
-        <i class="fa-solid fa-shield-halved"></i>
+        <i id="pin-modal-icon" class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div>
+        <span class="text-[10px] font-black uppercase tracking-widest text-ce-red bg-ce-lightred px-2.5 py-0.5 rounded-full">Accès Chiffré SHA-256</span>
+        <h3 id="pin-modal-title" class="font-black text-slate-900 text-lg mt-2">Espace Organisateur</h3>
+        <p id="pin-modal-desc" class="text-xs text-slate-500 mt-1">Saisissez le code confidentiel à 8 chiffres pour déverrouiller l'administration.</p>
       </div>
       <div>
         <span class="text-[10px] font-black uppercase tracking-widest text-ce-red bg-ce-lightred px-2.5 py-0.5 rounded-full">Accès Chiffré SHA-256</span>
@@ -1419,6 +1424,7 @@
     let _SEC_HASH = "";
     let _failedPinAttempts = 0;
     let _lockoutUntil = 0;
+    let _pinActionMode = "admin"; // "admin" | "reset_votes"
 
     async function _computeSha256Hex(rawInput) {
       const msg = _SEC_SALT + String(rawInput).trim();
@@ -1484,11 +1490,37 @@
       _SEC_HASH = await _computeSha256Hex(k);
     })();
 
-    function handleAdminAccess() {
+    function openPinModalForMode(mode) {
+      _pinActionMode = mode;
+      const titleEl = document.getElementById('pin-modal-title');
+      const descEl = document.getElementById('pin-modal-desc');
+      const iconEl = document.getElementById('pin-modal-icon');
+      const btnEl = document.getElementById('btn-verify-pin');
+
+      if (mode === 'reset_votes') {
+        titleEl.textContent = "Réinitialiser les votes tests";
+        descEl.textContent = "Action critique : saisissez le code confidentiel à 8 chiffres pour confirmer la suppression des votes.";
+        iconEl.className = "fa-solid fa-trash-can";
+        btnEl.textContent = "Confirmer l'effacement";
+      } else {
+        titleEl.textContent = "Espace Organisateur";
+        descEl.textContent = "Saisissez le code confidentiel à 8 chiffres pour déverrouiller l'administration.";
+        iconEl.className = "fa-solid fa-shield-halved";
+        btnEl.textContent = "Déverrouiller";
+      }
+
       document.getElementById('pin-modal').classList.remove('hidden');
       document.getElementById('admin-pin-input').value = '';
       document.getElementById('pin-error-msg').classList.add('hidden');
       setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+    }
+
+    function handleAdminAccess() {
+      openPinModalForMode('admin');
+    }
+
+    function requestResetVotesWithPin() {
+      openPinModalForMode('reset_votes');
     }
 
     function closePinModal() {
@@ -1518,10 +1550,16 @@
       const candidateHash = await _computeSha256Hex(rawPin);
       if (candidateHash === _SEC_HASH) {
         _failedPinAttempts = 0;
-        isAdminUnlocked = true;
+        const currentMode = _pinActionMode;
         closePinModal();
-        switchView('admin');
-        showToast("Espace Organisateur déverrouillé avec succès !", "success");
+
+        if (currentMode === 'reset_votes') {
+          resetAllVotesData();
+        } else {
+          isAdminUnlocked = true;
+          switchView('admin');
+          showToast("Espace Organisateur déverrouillé avec succès !", "success");
+        }
       } else {
         _failedPinAttempts++;
         document.getElementById('admin-pin-input').value = '';
