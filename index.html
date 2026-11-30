@@ -385,7 +385,7 @@
         <div class="w-28 sm:w-36 h-2.5 bg-slate-200 rounded-full overflow-hidden">
           <div id="voter-progress-bar" class="h-full bg-gradient-to-r from-ce-darkred to-ce-red rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
-        <span id="voter-progress-text" class="font-black text-ce-red">0 / 28</span>
+        <span id="voter-progress-text" class="font-black text-ce-red">0 / 20</span>
       </div>
     </div>
   </section>
@@ -397,15 +397,15 @@
 
     <!-- VUE DU JEU : CALENDRIER + 2 ANECDOTES + BOUTON CONFIRMER -->
     <div id="view-game" class="space-y-6">
-
-      <!-- Barre des 14 Jours (1er Déc - 14 Déc) -->
+      <!-- Barre des 10 Jours Ouvrés (du 1er au 14 décembre, hors week-ends) -->
       <div class="card-festive rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
         <div class="flex items-center justify-between mb-3 flex-wrap gap-2">
           <div class="flex items-center gap-2">
             <i class="fa-regular fa-calendar-check text-ce-red text-base"></i>
-            <h2 class="font-black text-slate-900 text-sm sm:text-base">Cases de l'Avent RH (14 jours)</h2>
+            <h2 class="font-black text-slate-900 text-sm sm:text-base">Cases de l'Avent RH (Du 1er au 14 Décembre • Hors week-ends)</h2>
           </div>
           <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500">
+            <span class="flex items-center gap-1"><i class="fa-solid fa-mug-hot text-amber-500"></i> Week-end</span>
             <span class="flex items-center gap-1"><i class="fa-solid fa-lock text-slate-400"></i> Verrouillé</span>
             <span class="flex items-center gap-1"><i class="fa-solid fa-unlock text-emerald-600"></i> Ouvert</span>
             <span class="flex items-center gap-1"><i class="fa-solid fa-circle-check text-ce-red"></i> Confirmé</span>
@@ -459,14 +459,10 @@
       </div>
 
       <!-- Statistiques globales -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Collaborateurs Inscrits</div>
-          <div class="text-2xl font-black text-slate-900 mt-1">46</div>
-        </div>
-        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Anecdotes (14j × 2)</div>
-          <div class="text-2xl font-black text-ce-red mt-1">28</div>
+          <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Anecdotes (10j × 2)</div>
+          <div class="text-2xl font-black text-ce-red mt-1">20</div>
         </div>
         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
           <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Votes Enregistrés</div>
@@ -682,6 +678,9 @@
         <p class="text-xs text-slate-500 mt-1">
           Vos pronostics sont enregistrés dans la hotte du Secret Santa. Le classement final restera secret jusqu'à la remise des prix !
         </p>
+        <div id="modal-next-rdv-banner" class="mt-3 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-extrabold flex items-center justify-center gap-2">
+          <!-- Message dynamique : Rendez-vous demain / lundi -->
+        </div>
       </div>
 
       <!-- Résumé des 2 choix soumis (SANS dire si c'est bon ou mauvais) -->
@@ -713,11 +712,6 @@
         <span class="text-[10px] font-black uppercase tracking-widest text-ce-red bg-ce-lightred px-2.5 py-0.5 rounded-full">Accès Chiffré SHA-256</span>
         <h3 id="pin-modal-title" class="font-black text-slate-900 text-lg mt-2">Espace Organisateur</h3>
         <p id="pin-modal-desc" class="text-xs text-slate-500 mt-1">Saisissez le code confidentiel à 8 chiffres pour déverrouiller l'administration.</p>
-      </div>
-      <div>
-        <span class="text-[10px] font-black uppercase tracking-widest text-ce-red bg-ce-lightred px-2.5 py-0.5 rounded-full">Accès Chiffré SHA-256</span>
-        <h3 class="font-black text-slate-900 text-lg mt-2">Espace Organisateur</h3>
-        <p class="text-xs text-slate-500 mt-1">Saisissez le code confidentiel à 8 chiffres pour déverrouiller l'administration.</p>
       </div>
       <div>
         <input 
@@ -802,56 +796,48 @@
       "Delphine WALLRICH",
       "Yalcin AVCIOGLU",
       "Manon Salhi"
-    ].sort((a, b) => a.localeCompare(b, 'fr'));
-
-    // 2. DATES DU CALENDRIER (1ER AU 14 DÉCEMBRE = 14 JOURS)
-    const DAYS_LIST = [
-      { id: "2026-12-01", label: "1er Décembre", dayNumber: 1 },
-      { id: "2026-12-02", label: "2 Décembre", dayNumber: 2 },
-      { id: "2026-12-03", label: "3 Décembre", dayNumber: 3 },
-      { id: "2026-12-04", label: "4 Décembre", dayNumber: 4 },
-      { id: "2026-12-05", label: "5 Décembre", dayNumber: 5 },
-      { id: "2026-12-06", label: "6 Décembre", dayNumber: 6 },
-      { id: "2026-12-07", label: "7 Décembre", dayNumber: 7 },
-      { id: "2026-12-08", label: "8 Décembre", dayNumber: 8 },
-      { id: "2026-12-09", label: "9 Décembre", dayNumber: 9 },
-      { id: "2026-12-10", label: "10 Décembre", dayNumber: 10 },
-      { id: "2026-12-11", label: "11 Décembre", dayNumber: 11 },
-      { id: "2026-12-12", label: "12 Décembre", dayNumber: 12 },
-      { id: "2026-12-13", label: "13 Décembre", dayNumber: 13 },
-      { id: "2026-12-14", label: "14 Décembre", dayNumber: 14 }
     ];
 
-    // 3. ANECDOTES OFFICIELLES SÉLECTIONNÉES (28 ANECDOTES EXACTES DE VOTRE CAPTURE D'ÉCRAN)
+    // 2. DATES DU CALENDRIER (1ER AU 14 DÉCEMBRE 2026 : 10 JOURS OUVRÉS + PAUSE LES WEEK-ENDS 5, 6, 12, 13 DÉC.)
+    const DAYS_LIST = [
+      { id: "2026-12-01", label: "Mardi 1er Décembre", shortDay: "Mar", dayNumber: 1, isWeekend: false, isFriday: false },
+      { id: "2026-12-02", label: "Mercredi 2 Décembre", shortDay: "Mer", dayNumber: 2, isWeekend: false, isFriday: false },
+      { id: "2026-12-03", label: "Jeudi 3 Décembre", shortDay: "Jeu", dayNumber: 3, isWeekend: false, isFriday: false },
+      { id: "2026-12-04", label: "Vendredi 4 Décembre", shortDay: "Ven", dayNumber: 4, isWeekend: false, isFriday: true },
+      { id: "2026-12-05", label: "Samedi 5 Décembre", shortDay: "Sam", dayNumber: 5, isWeekend: true, isFriday: false },
+      { id: "2026-12-06", label: "Dimanche 6 Décembre", shortDay: "Dim", dayNumber: 6, isWeekend: true, isFriday: false },
+      { id: "2026-12-07", label: "Lundi 7 Décembre", shortDay: "Lun", dayNumber: 7, isWeekend: false, isFriday: false },
+      { id: "2026-12-08", label: "Mardi 8 Décembre", shortDay: "Mar", dayNumber: 8, isWeekend: false, isFriday: false },
+      { id: "2026-12-09", label: "Mercredi 9 Décembre", shortDay: "Mer", dayNumber: 9, isWeekend: false, isFriday: false },
+      { id: "2026-12-10", label: "Jeudi 10 Décembre", shortDay: "Jeu", dayNumber: 10, isWeekend: false, isFriday: false },
+      { id: "2026-12-11", label: "Vendredi 11 Décembre", shortDay: "Ven", dayNumber: 11, isWeekend: false, isFriday: true },
+      { id: "2026-12-12", label: "Samedi 12 Décembre", shortDay: "Sam", dayNumber: 12, isWeekend: true, isFriday: false },
+      { id: "2026-12-13", label: "Dimanche 13 Décembre", shortDay: "Dim", dayNumber: 13, isWeekend: true, isFriday: false },
+      { id: "2026-12-14", label: "Lundi 14 Décembre", shortDay: "Lun", dayNumber: 14, isWeekend: false, isFriday: false, isLastDay: true }
+    ];
+
+    // 3. ANECDOTES OFFICIELLES SÉLECTIONNÉES (20 ANECDOTES EXACTES DE VOTRE CAPTURE FINALE)
     const OFFICIAL_ANECDOTES = [
-      { author: "Adeline LEFEVRE", text: "Je me suis mise au piano à 40 ans !" },
       { author: "Yalcin AVCIOGLU", text: "Les gens me prennent pour un vrai DRH, alors que je suis un agent secret :p" },
       { author: "Bruno LECOINTE", text: "J'ai participé à un sauvetage en hélicoptère" },
       { author: "Delphine WALLRICH", text: "J'ai refoulé Christophe Maé à l'entrée d'une boite de nuit !" },
       { author: "Lydia BOSSO", text: "Une fois je me suis retrouvé bloqué pendant 9 heures à l'aéroport d'Istanbul (car on m'avait refusé l'embarquement et confisqué mon passeport)" },
-      { author: "Thibaut FARINE", text: "J'ai terminé la descente d'un toboggan dans les bras d'un inconnu" },
       { author: "Benjamin RIVIERE", text: "J'ai déjà fait un tonneau en voiture." },
       { author: "Benjamin DEVIN", text: "Je suis devin" },
       { author: "Nicolas DIERICKX", text: "Plus jeune j'ai simulé l'appendicite pour ne pas aller en cours et finalement j'ai été opéré 😅" },
       { author: "Daphné DERETZ", text: "j'ai passé toutes mes années de lycée dans la même classe que Raphaël Varane" },
-      { author: "Elodie DEMAILLY", text: "J'ai déjà animé un évènement au Zénith devant 3000 personnes !" },
       { author: "Cyril CANONNE", text: "Pendant les vacances, je me suis perdu sur la plage et mes parents m’ont cherché pendant 24 heures." },
       { author: "Ines GAY", text: "J'ai déjà nagé avec un requin" },
-      { author: "Vanessa VALLET", text: "Je ne suis pas Claude François, mais j'ai été électrisé avec un sèche-cheveux." },
       { author: "Véronique RATTE", text: "j'ai fait de la comédie musicale pendant 5 ans" },
       { author: "Raphael DUSSART", text: "J'ai passé une matinée sans me lever de mon bureau après avoir déchiré mon pantalon" },
       { author: "Karine PLUQUET", text: "j'ai fait de l'hélicoptère avec Christian MORIN (présentateur de la roue de la fortune)" },
-      { author: "Thibault SAISON", text: "Petit, j'ai été demandé par Sochaux et ai fait des essais à Lens" },
-      { author: "Virginie LENNE", text: "J'ai suivi 11 années de formation musicale au conservatoire" },
       { author: "Jean-Baptiste MAHIEUX", text: "J'ai rencontré un ancien président de la république" },
-      { author: "Stéphanie VASSEUR", text: "Mon papa aurait pu être arrêté par la police de Carson City à cause de moi" },
       { author: "Karen ROLLER", text: "J'ai failli mourir à cause d'une chenille 😱" },
       { author: "Anthony STOPIN", text: "Un policier de la BAC a braqué son arme sur moi, je n'avais que 13 ans." },
       { author: "Manon Salhi", text: "J'ai déjà dormi en tente dans le désert du Sahara" },
       { author: "Pierre GRZESIAK", text: "j'ai déjà participé à un \"concours du plus gros mangeur de Burgers\" pour gagner un voyage en Espagne (j'ai perdu)" },
       { author: "Jérémy BAUDUIN", text: "J'ai tapé dans la main de Michael Jordan" },
-      { author: "Olivier SOLAZZO", text: "J'ai vécu 18 mois dans le désert au milieu des chameaux" },
-      { author: "Claudia MAREIX", text: "J'ai déjà fait un saut en parachute à 4000m" }
+      { author: "Olivier SOLAZZO", text: "J'ai vécu 18 mois dans le désert au milieu des chameaux" }
     ];
 
     function createInitialDB() {
@@ -859,6 +845,10 @@
       let idx = 0;
 
       DAYS_LIST.forEach((d) => {
+        if (d.isWeekend) {
+          db[d.id] = [];
+          return;
+        }
         db[d.id] = [1, 2].map(n => {
           const itemData = OFFICIAL_ANECDOTES[idx % OFFICIAL_ANECDOTES.length];
           const author = itemData.author;
@@ -885,7 +875,7 @@
     }
 
     // Version des données pour forcer la mise à jour des nouvelles anecdotes si l'ancien cache existait
-    const DB_SCHEMA_VERSION = "v4_screenshot_exact_28_anecdotes";
+    const DB_SCHEMA_VERSION = "v6_1to14dec_weekdays_20_anecdotes";
     if (localStorage.getItem('ce_db_version') !== DB_SCHEMA_VERSION) {
       localStorage.removeItem('ce_anecdotes_db');
       localStorage.setItem('ce_db_version', DB_SCHEMA_VERSION);
@@ -1067,20 +1057,20 @@
       const txt = document.getElementById('voter-progress-text');
       if (!currentVoter || !VOTES_DB[currentVoter]) {
         bar.style.width = '0%';
-        txt.textContent = '0 / 28';
+        txt.textContent = '0 / 20';
         return;
       }
       const votedCount = Object.keys(VOTES_DB[currentVoter]).length;
-      const pct = Math.min(100, Math.round((votedCount / 28) * 100));
+      const pct = Math.min(100, Math.round((votedCount / 20) * 100));
       bar.style.width = `${pct}%`;
-      txt.textContent = `${votedCount} / 28`;
+      txt.textContent = `${votedCount} / 20`;
     }
 
     // 5. SIMULATEUR DE DATE POUR TESTER LE DÉBLOCAGE
     function populateSimulatorDropdown() {
       const sel = document.getElementById('date-simulator-select');
       sel.innerHTML = '';
-      DAYS_LIST.forEach(d => {
+      DAYS_LIST.filter(d => !d.isWeekend).forEach(d => {
         const opt = document.createElement('option');
         opt.value = d.id;
         opt.textContent = `Ouvert jusqu'au ${d.label}`;
@@ -1128,7 +1118,12 @@
         let stateStyle = "";
         let statusBadge = "";
 
-        if (!unlocked) {
+        if (dayObj.isWeekend) {
+          stateStyle = isCurrent
+            ? "bg-amber-100 text-amber-900 border-2 border-amber-400 font-bold scale-105 shadow-sm"
+            : "bg-amber-50/70 hover:bg-amber-100/70 text-amber-700/80 border border-amber-200/80";
+          statusBadge = '<span class="text-[9px] text-amber-700 font-bold"><i class="fa-solid fa-mug-hot text-[8px]"></i> Pause</span>';
+        } else if (!unlocked) {
           stateStyle = "bg-slate-200/70 text-slate-400 border border-slate-300/60 opacity-80";
           statusBadge = '<span class="text-[9px] text-slate-500 font-bold"><i class="fa-solid fa-lock text-[8px]"></i> Bloqué</span>';
         } else if (isCurrent) {
@@ -1146,7 +1141,7 @@
 
         btn.className = `flex-shrink-0 px-3.5 py-2 rounded-xl text-center transition-all ${stateStyle}`;
         btn.innerHTML = `
-          <div class="text-[10px] uppercase tracking-wider opacity-80">Déc</div>
+          <div class="text-[10px] uppercase tracking-wider opacity-80">${dayObj.shortDay}</div>
           <div class="text-base font-black leading-none my-0.5">${dayObj.dayNumber}</div>
           <div class="mt-0.5">${statusBadge}</div>
         `;
@@ -1167,6 +1162,26 @@
       const unlocked = isDayUnlocked(dayId);
       const dayObj = DAYS_LIST.find(d => d.id === dayId);
       const dayLabel = dayObj ? dayObj.label : dayId;
+
+      if (dayObj && dayObj.isWeekend) {
+        container.innerHTML = `
+          <div class="card-festive rounded-3xl p-8 sm:p-12 border border-amber-200 shadow-sm text-center max-w-xl mx-auto space-y-4">
+            <div class="w-16 h-16 bg-gradient-to-br from-amber-50 to-rose-50 rounded-3xl text-amber-600 mx-auto flex items-center justify-center text-3xl border border-amber-200 shadow-inner">
+              ☕🎄
+            </div>
+            <div>
+              <span class="text-[11px] font-black uppercase tracking-wider bg-amber-100 text-amber-800 px-3 py-1 rounded-full border border-amber-200">
+                ${dayLabel} • Repos de l'équipe
+              </span>
+              <h3 class="text-2xl font-black text-slate-900 mt-3">Pas d'anecdotes le week-end !</h3>
+              <p class="text-xs sm:text-sm text-slate-500 mt-2 max-w-md mx-auto leading-relaxed">
+                Les lutins de la DRH se reposent ce week-end pour que tout le monde puisse participer à armes égales. <strong>Rendez-vous lundi</strong> pour les prochaines anecdotes !
+              </p>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       if (!unlocked) {
         container.innerHTML = `
@@ -1400,6 +1415,18 @@
     }
 
     function openSquirrelModal(dayId, dayItems) {
+      const dayObj = DAYS_LIST.find(d => d.id === dayId);
+      const rdvBanner = document.getElementById('modal-next-rdv-banner');
+      if (rdvBanner) {
+        if (dayObj && dayObj.isLastDay) {
+          rdvBanner.innerHTML = `<i class="fa-solid fa-trophy text-amber-600"></i> <span>Bravo, vous avez terminé toutes les cases du Calendrier de l'Avent !</span>`;
+        } else if (dayObj && dayObj.isFriday) {
+          rdvBanner.innerHTML = `<i class="fa-solid fa-calendar-week text-ce-red"></i> <span>Rendez-vous lundi pour les prochaines anecdotes !</span>`;
+        } else {
+          rdvBanner.innerHTML = `<i class="fa-solid fa-calendar-day text-ce-red"></i> <span>Rendez-vous demain pour les prochaines anecdotes !</span>`;
+        }
+      }
+
       const summaryContainer = document.getElementById('modal-summary-choices');
       summaryContainer.innerHTML = dayItems.map(it => {
         const chosen = VOTES_DB[currentVoter]?.[it.id] || pendingDailyChoices[it.id] || 'Non renseigné';
@@ -1687,7 +1714,7 @@
         tr.innerHTML = `
           <td class="p-3">${rankBadge}</td>
           <td class="p-3 font-bold text-slate-900">${entry.name}</td>
-          <td class="p-3 text-slate-600">${entry.totalVotes} / 28</td>
+          <td class="p-3 text-slate-600">${entry.totalVotes} / 20</td>
           <td class="p-3 font-black text-emerald-700 text-sm">${entry.correctPoints} pt(s)</td>
           <td class="p-3">
             <span class="px-2 py-0.5 rounded text-[11px] font-bold ${rate >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
@@ -1749,7 +1776,7 @@
     function initAdminDaysDropdown() {
       const sel = document.getElementById('admin-day-select');
       sel.innerHTML = '';
-      DAYS_LIST.forEach(d => {
+      DAYS_LIST.filter(d => !d.isWeekend).forEach(d => {
         const opt = document.createElement('option');
         opt.value = d.id;
         opt.textContent = `${d.label} (${d.id})`;
@@ -1758,7 +1785,8 @@
     }
 
     function loadAdminDayEditor() {
-      const selDay = document.getElementById('admin-day-select').value || DAYS_LIST[0].id;
+      const firstOpenDay = DAYS_LIST.find(d => !d.isWeekend)?.id || DAYS_LIST[0].id;
+      const selDay = document.getElementById('admin-day-select').value || firstOpenDay;
       const editor = document.getElementById('admin-cards-editor');
       editor.innerHTML = '';
 
