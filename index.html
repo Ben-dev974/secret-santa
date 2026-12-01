@@ -224,160 +224,144 @@
   </div>
 
   <!-- ======================================================== -->
-  <!-- SAS D'IDENTIFICATION INITIAL OBLIGATOIRE                 -->
+  <!-- SAS D'IDENTIFICATION INITIAL                             -->
   <!-- ======================================================== -->
-  <div id="welcome-modal" class="fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xl flex items-center justify-center p-4 transition-all duration-300 hidden">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200/90 relative overflow-hidden">
-      <div class="absolute -top-12 -right-12 w-36 h-36 bg-ce-lightred rounded-full opacity-80 pointer-events-none"></div>
-      <div class="absolute -bottom-12 -left-12 w-28 h-28 bg-amber-50 rounded-full opacity-90 pointer-events-none"></div>
-
-      <div class="text-center relative z-10 space-y-2 mb-5">
-        <div class="w-16 h-16 rounded-3xl bg-gradient-to-br from-ce-lightred to-amber-50 text-ce-red mx-auto flex items-center justify-center text-3xl shadow-inner border border-ce-red/15">
-          🎅
-        </div>
-        <div class="pt-1">
-          <span class="text-[10px] font-extrabold uppercase tracking-widest text-ce-red bg-ce-lightred px-3 py-1 rounded-full border border-ce-red/20">
-            Caisse d'Épargne Hauts de France
-          </span>
-        </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">Secret Santa des Équipes</h2>
-        <p class="text-xs sm:text-sm text-slate-500 max-w-sm mx-auto leading-relaxed">
-          Tapez votre prénom ou nom ci-dessous pour vous identifier et accéder au calendrier de l'Avent :
+  <div id="welcome-modal" class="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-200 text-center space-y-4 relative overflow-hidden">
+      <div class="w-16 h-16 bg-gradient-to-br from-ce-lightred to-amber-50 rounded-2xl text-ce-red mx-auto flex items-center justify-center text-2xl font-black border border-ce-red/20 shadow-inner">
+        <i class="fa-solid fa-sleigh"></i>
+      </div>
+      
+      <div>
+        <span class="text-[10px] font-black uppercase tracking-widest bg-ce-lightred text-ce-red px-3 py-1 rounded-full border border-ce-red/10">
+          Secret Santa DRH • Caisse d'Épargne
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">Qui participe aujourd'hui ?</h2>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+          Tapez votre prénom ou nom pour filtrer la liste et accéder à vos anecdotes du jour.
         </p>
       </div>
 
-      <!-- Recherche en direct -->
-      <div class="relative z-10 space-y-3">
+      <!-- Barre de recherche & liste -->
+      <div class="text-left space-y-2">
         <div class="relative">
-          <i class="fa-solid fa-magnifying-glass text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 text-xs"></i>
-          <input
-            type="text"
-            id="voter-search-input"
-            oninput="filterVoterListLive()"
-            placeholder="Rechercher mon nom ou prénom (ex: Benjamin, Elise...)"
+          <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input 
+            type="text" 
+            id="voter-search-input" 
+            oninput="filterVoterListLive()" 
+            placeholder="Rechercher mon prénom ou nom..." 
             autocomplete="off"
-            class="w-full pl-9 pr-9 py-3 rounded-xl bg-slate-50 border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-ce-red focus:border-ce-red outline-none transition"
-          />
-          <button
-            type="button"
-            id="voter-search-clear-btn"
-            onclick="clearVoterSearch()"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs"
-            title="Effacer la recherche"
+            class="w-full text-xs sm:text-sm font-semibold pl-9 pr-8 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-ce-red focus:border-ce-red outline-none text-slate-900 transition"
           >
+          <button 
+            type="button" 
+            id="voter-search-clear-btn" 
+            onclick="clearVoterSearch()" 
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs p-1">
             <i class="fa-solid fa-circle-xmark"></i>
           </button>
         </div>
 
-        <input type="hidden" id="selected-voter-hidden" value="" />
-
-        <!-- Liste défilante des collaborateurs -->
-        <div id="voter-results-list" class="max-h-56 overflow-y-auto custom-scroll bg-slate-50/70 border border-slate-200 rounded-2xl p-2 space-y-1">
+        <div id="voter-results-list" class="max-h-48 overflow-y-auto custom-scroll border border-slate-200 rounded-xl divide-y divide-slate-100 bg-slate-50 p-1 space-y-1">
           <!-- Injecté par JS -->
         </div>
 
-        <div class="flex items-center justify-between text-xs px-1">
-          <span id="selected-voter-feedback" class="text-slate-500">
-            <span class="italic text-slate-400">Cliquez sur votre nom ci-dessus</span>
-          </span>
-          <span class="text-[11px] font-bold text-slate-400">46 collaborateurs</span>
+        <input type="hidden" id="selected-voter-hidden" value="">
+        
+        <div id="selected-voter-feedback" class="text-[11px] font-medium text-slate-500 text-center min-h-[16px]">
+          <span class="italic text-slate-400">Cliquez sur votre nom ci-dessus</span>
         </div>
 
-        <p id="initial-error-msg" class="hidden text-xs font-bold text-rose-600 text-center bg-rose-50 py-2 rounded-xl border border-rose-200">
-          Veuillez sélectionner votre nom dans la liste avant de continuer.
+        <p id="initial-error-msg" class="text-[11px] text-rose-600 font-bold hidden text-center">
+          Veuillez sélectionner votre nom dans la liste pour entrer.
         </p>
-
-        <button
-          type="button"
-          onclick="confirmInitialIdentity()"
-          class="w-full py-3.5 rounded-xl bg-gradient-to-r from-ce-darkred to-ce-red hover:from-ce-red hover:to-ce-darkred text-white font-black text-sm shadow-lg shadow-ce-red/25 transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <span>Accéder au Calendrier de l'Avent</span>
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
       </div>
+
+      <button onclick="confirmInitialIdentity()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-ce-darkred to-ce-red hover:from-ce-red hover:to-ce-darkred text-white font-black text-xs sm:text-sm shadow-lg shadow-ce-red/25 transition flex items-center justify-center gap-2">
+        <span>Accéder au Calendrier de l'Avent</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
     </div>
   </div>
 
   <!-- ======================================================== -->
-  <!-- EN-TÊTE OFFICIEL FESTIF AVEC GUIRLANDE LUMINEUSE         -->
+  <!-- HEADER PRINCIPAL                                         -->
   <!-- ======================================================== -->
-  <header class="bg-gradient-to-r from-ce-burgundy via-ce-darkred to-ce-red text-white shadow-lg relative z-20 sticky top-0 border-b border-amber-300/25">
+  <header class="bg-gradient-to-r from-ce-burgundy via-ce-red to-ce-darkred text-white shadow-lg sticky top-0 z-30 border-b border-white/15">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       
-      <!-- Titre & Dates -->
-      <div class="flex items-center space-x-3">
-        <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-md text-white flex items-center justify-center shadow-inner font-black text-xl border border-amber-200/30 relative">
-          <i class="fa-solid fa-gift text-amber-300"></i>
-          <span class="absolute -top-1.5 -right-1.5 text-xs">✨</span>
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-white/15 backdrop-blur-sm rounded-xl flex items-center justify-center text-amber-300 text-lg font-black shadow-inner border border-white/25">
+          <i class="fa-solid fa-gift"></i>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-[9px] sm:text-[10px] font-extrabold uppercase tracking-widest text-amber-200 bg-black/35 px-2.5 py-0.5 rounded-full border border-amber-300/30 shadow-sm">
+            <span class="text-[10px] font-black uppercase tracking-wider bg-black/25 text-amber-200 px-2 py-0.5 rounded-full border border-white/15">
               🎄 1er Déc • 14 Déc
             </span>
-            <span class="text-xs text-white/85 hidden sm:inline font-medium">• Secret Santa DRH</span>
+            <span class="text-xs text-rose-100/90 font-semibold hidden sm:inline">• Secret Santa DRH</span>
           </div>
-          <h1 class="text-base sm:text-xl font-black tracking-tight leading-tight mt-0.5 flex items-center gap-2">
+          <h1 class="text-base sm:text-lg font-black tracking-tight leading-tight flex items-center gap-2">
             <span>Calendrier de l'Avent RH</span>
-            <span class="text-amber-200 font-festive text-xl sm:text-2xl tracking-wide hidden sm:inline">Les Anecdotes</span>
+            <span class="font-festive text-amber-300 text-xl sm:text-2xl font-bold tracking-wide">Les Anecdotes</span>
           </h1>
         </div>
       </div>
 
-      <!-- CENTRE : STATUT CONNECTÉ + CHANGEMENT -->
-      <div id="header-user-badge" class="hidden flex items-center gap-2 bg-black/25 backdrop-blur-sm px-3.5 py-1.5 rounded-full border border-white/20 text-xs text-white shadow-inner">
+      <!-- Utilisateur connecté -->
+      <div id="header-user-badge" class="hidden flex items-center gap-2 bg-black/20 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/15 text-xs">
         <i class="fa-solid fa-circle-user text-amber-300"></i>
-        <span>Bonjour <strong id="connected-user-label" class="text-amber-200 font-bold">Collaborateur</strong></span>
-        <button onclick="promptSwitchUser()" class="ml-1 text-[10px] uppercase font-bold text-white/75 hover:text-white underline" title="Changer d'utilisateur">
-          Changer
-        </button>
+        <span class="text-rose-100">Bonjour</span>
+        <strong id="connected-user-label" class="font-bold text-white truncate max-w-[140px]">-</strong>
+        <button onclick="promptSwitchUser()" class="text-[10px] underline text-amber-200 hover:text-white ml-1">Changer</button>
       </div>
 
-      <!-- BOUTONS D'ACTIONS -->
+      <!-- Navigation -->
       <div class="flex items-center gap-2">
-        <button onclick="switchView('game')" id="btn-view-game" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/20 hover:bg-white/30 text-white transition flex items-center gap-1.5 shadow-sm border border-white/15">
-          <i class="fa-solid fa-calendar-day text-amber-200"></i>
-          <span class="hidden sm:inline">Calendrier</span>
+        <button onclick="switchView('game')" id="nav-game-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white/20 hover:bg-white/30 text-white border border-white/25 transition flex items-center gap-1.5 shadow-sm">
+          <i class="fa-solid fa-calendar-days text-amber-200"></i>
+          <span>Calendrier</span>
         </button>
-        <button onclick="handleAdminAccess()" id="btn-view-admin" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-black/45 hover:bg-black/60 text-amber-200 border border-amber-300/40 transition flex items-center gap-1.5 shadow-sm">
+
+        <button onclick="handleAdminAccess()" id="nav-admin-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-black/30 hover:bg-black/45 text-amber-200 border border-amber-300/35 transition flex items-center gap-1.5 shadow-sm">
           <i class="fa-solid fa-shield-halved"></i>
-          <span>Espace Organisateur 🔒</span>
+          <span>Espace Organisateur</span>
+          <i class="fa-solid fa-lock text-[10px] text-amber-300"></i>
         </button>
       </div>
-
     </div>
 
-    <!-- Guirlande de lumières de Noël subtile sous l'en-tête -->
-    <div class="w-full overflow-hidden h-2.5 flex items-center justify-around px-2 bg-black/15 pointer-events-none">
-      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_#fde047] bulb-1"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399] bulb-2"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-rose-300 shadow-[0_0_6px_#fda4af] bulb-3"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#7dd3fc] bulb-4"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_#fde047] bulb-1"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399] bulb-2"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-rose-300 shadow-[0_0_6px_#fda4af] bulb-3"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#7dd3fc] bulb-4"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shadow-[0_0_6px_#fde047] bulb-1"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_6px_#34d399] bulb-2"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-rose-300 shadow-[0_0_6px_#fda4af] bulb-3"></span>
-      <span class="w-1.5 h-1.5 rounded-full bg-sky-300 shadow-[0_0_6px_#7dd3fc] bulb-4"></span>
+    <!-- Guirlande lumineuse décorative sous le header -->
+    <div class="w-full h-2.5 bg-slate-900/35 flex items-center justify-around px-4 overflow-hidden">
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 bulb-1 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bulb-2 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-rose-300 bulb-3 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-sky-300 bulb-4 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 bulb-1 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bulb-2 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-rose-300 bulb-3 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-sky-300 bulb-4 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-amber-300 bulb-1 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 bulb-2 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-rose-300 bulb-3 shadow"></span>
+      <span class="w-1.5 h-1.5 rounded-full bg-sky-300 bulb-4 shadow"></span>
     </div>
   </header>
 
   <!-- ======================================================== -->
-  <!-- BANDEAU SOUS-HEADER : SIMULATEUR DE DATE & PROGRESSION   -->
+  <!-- BANDEAU SOUS-HEADER : DATE DU JOUR & PROGRESSION         -->
   <!-- ======================================================== -->
   <section class="bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-sm relative z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2">
         <span class="font-bold text-slate-600 flex items-center gap-1.5">
-          <i class="fa-solid fa-clock text-ce-red"></i>
-          <span>Date active :</span>
+          <i class="fa-solid fa-calendar-day text-ce-red"></i>
+          <span>Date du jour :</span>
         </span>
-        <select id="date-simulator-select" onchange="onSimulatedDateChanged()" class="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 font-bold text-slate-800 outline-none focus:ring-1 focus:ring-ce-red">
+        <span id="real-today-badge" class="bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1 font-extrabold text-slate-800">
           <!-- Injecté par JS -->
-        </select>
+        </span>
       </div>
 
       <div class="flex items-center gap-3">
@@ -683,7 +667,7 @@
         </div>
       </div>
 
-      <!-- Résumé des 2 choix soumis (SANS dire si c'est bon ou mauvais) -->
+      <!-- Résumé des 2 choix soumis -->
       <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-left space-y-2 text-xs">
         <div class="font-bold text-slate-700 uppercase text-[10px] tracking-wider mb-1 flex items-center gap-1.5">
           <i class="fa-solid fa-clipboard-check text-ce-red"></i>
@@ -770,7 +754,7 @@
       "Stéphanie VASSEUR",
       "Valérie WATERLOT",
       "Fabien GERARD",
-      "Lydia MONNEY-BOSSO",
+      "Lydia MONEY-BOSSO",
       "Raphael DUSSART",
       "Sokphally PRAK",
       "Stéphanie LEGRAND",
@@ -816,16 +800,16 @@
       { id: "2026-12-14", label: "Lundi 14 Décembre", shortDay: "Lun", dayNumber: 14, isWeekend: false, isFriday: false, isLastDay: true }
     ];
 
-    // 3. ANECDOTES OFFICIELLES SÉLECTIONNÉES (20 ANECDOTES EXACTES DE VOTRE CAPTURE FINALE)
+    // 3. ANECDOTES OFFICIELLES SÉLECTIONNÉES (20 ANECDOTES EXACTES - INVERSIONS APPLIQUÉES)
     const OFFICIAL_ANECDOTES = [
-      { author: "Yalcin AVCIOGLU", text: "Les gens me prennent pour un vrai DRH, alors que je suis un agent secret :p" },
-      { author: "Bruno LECOINTE", text: "J'ai participé à un sauvetage en hélicoptère" },
+      { author: "Nicolas DIERICKX", text: "Plus jeune j'ai simulé l'appendicite pour ne pas aller en cours et finalement j'ai été opéré 😉" },
+      { author: "Daphné DERETZ", text: "j'ai passé toutes mes années de lycée dans la même classe que Raphaël Varane" },
       { author: "Delphine WALLRICH", text: "J'ai refoulé Christophe Maé à l'entrée d'une boite de nuit !" },
       { author: "Lydia BOSSO", text: "Une fois je me suis retrouvé bloqué pendant 9 heures à l'aéroport d'Istanbul (car on m'avait refusé l'embarquement et confisqué mon passeport)" },
       { author: "Benjamin RIVIERE", text: "J'ai déjà fait un tonneau en voiture." },
       { author: "Benjamin DEVIN", text: "Je suis devin" },
-      { author: "Nicolas DIERICKX", text: "Plus jeune j'ai simulé l'appendicite pour ne pas aller en cours et finalement j'ai été opéré 😅" },
-      { author: "Daphné DERETZ", text: "j'ai passé toutes mes années de lycée dans la même classe que Raphaël Varane" },
+      { author: "Yalcin AVCIOGLU", text: "Les gens me prennent pour un vrai DRH, alors que je suis un agent secret :p" },
+      { author: "Bruno LECOINTE", text: "J'ai participé à un sauvetage en hélicoptère" },
       { author: "Cyril CANONNE", text: "Pendant les vacances, je me suis perdu sur la plage et mes parents m’ont cherché pendant 24 heures." },
       { author: "Ines GAY", text: "J'ai déjà nagé avec un requin" },
       { author: "Véronique RATTE", text: "j'ai fait de la comédie musicale pendant 5 ans" },
@@ -875,7 +859,7 @@
     }
 
     // Version des données pour forcer la mise à jour des nouvelles anecdotes si l'ancien cache existait
-    const DB_SCHEMA_VERSION = "v6_1to14dec_weekdays_20_anecdotes";
+    const DB_SCHEMA_VERSION = "v7_1to14dec_realtime_swapped";
     if (localStorage.getItem('ce_db_version') !== DB_SCHEMA_VERSION) {
       localStorage.removeItem('ce_anecdotes_db');
       localStorage.setItem('ce_db_version', DB_SCHEMA_VERSION);
@@ -886,10 +870,25 @@
     let VOTES_DB = JSON.parse(localStorage.getItem('ce_votes_db')) || {};
     let CONFIRMED_DAYS = JSON.parse(localStorage.getItem('ce_confirmed_days')) || {};
 
+    // Récupération de la vraie date système au format YYYY-MM-DD
+    function getTodayDateString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getDefaultActiveDayId() {
+      const todayStr = getTodayDateString();
+      if (todayStr < DAYS_LIST[0].id) return DAYS_LIST[0].id;
+      if (todayStr > DAYS_LIST[DAYS_LIST.length - 1].id) return DAYS_LIST[DAYS_LIST.length - 1].id;
+      return todayStr;
+    }
+
     // États session
     let currentVoter = localStorage.getItem('ce_current_voter') || '';
-    let currentDayId = DAYS_LIST[0].id;
-    let simulatedCurrentDateId = localStorage.getItem('ce_simulated_date') || DAYS_LIST[0].id;
+    let currentDayId = getDefaultActiveDayId();
     let isAdminUnlocked = false;
     let pendingDailyChoices = {};
 
@@ -897,7 +896,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       initSnow();
       renderVoterResultsList(COLLABORATEURS);
-      populateSimulatorDropdown();
+      renderRealTodayBadge();
       initAdminDaysDropdown();
 
       if (!currentVoter || !COLLABORATEURS.includes(currentVoter)) {
@@ -1066,30 +1065,24 @@
       txt.textContent = `${votedCount} / 20`;
     }
 
-    // 5. SIMULATEUR DE DATE POUR TESTER LE DÉBLOCAGE
-    function populateSimulatorDropdown() {
-      const sel = document.getElementById('date-simulator-select');
-      sel.innerHTML = '';
-      DAYS_LIST.filter(d => !d.isWeekend).forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d.id;
-        opt.textContent = `Ouvert jusqu'au ${d.label}`;
-        if (d.id === simulatedCurrentDateId) opt.selected = true;
-        sel.appendChild(opt);
+    // 5. AFFICHAGE & VÉRIFICATION STRICTE DE LA DATE DU JOUR
+    function renderRealTodayBadge() {
+      const badge = document.getElementById('real-today-badge');
+      if (!badge) return;
+      const now = new Date();
+      const formatted = now.toLocaleDateString('fr-FR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
       });
-    }
-
-    function onSimulatedDateChanged() {
-      simulatedCurrentDateId = document.getElementById('date-simulator-select').value;
-      localStorage.setItem('ce_simulated_date', simulatedCurrentDateId);
-      populateCalendarStrip();
-      renderDayView(currentDayId);
-      showToast(`Simulation : Déblocage étendu jusqu'au ${getLabelForDateId(simulatedCurrentDateId)}`, 'info');
+      badge.textContent = formatted.charAt(0).toUpperCase() + formatted.slice(1);
     }
 
     function isDayUnlocked(dayId) {
       if (isAdminUnlocked) return true;
-      return dayId <= simulatedCurrentDateId;
+      const todayStr = getTodayDateString();
+      return dayId <= todayStr;
     }
 
     function isDayConfirmed(dayId) {
@@ -1446,12 +1439,11 @@
     }
 
     // 10. ESPACE ORGANISATEUR & SÉCURITÉ CRYPTOGRAPHIQUE SHA-256
-    // Le code secret n'apparaît nulle part en clair : il est reconstruit et haché dynamiquement en SHA-256.
     const _SEC_SALT = "CE_HDF_SANTA_2026_RH_";
     let _SEC_HASH = "";
     let _failedPinAttempts = 0;
     let _lockoutUntil = 0;
-    let _pinActionMode = "admin"; // "admin" | "reset_votes"
+    let _pinActionMode = "admin";
 
     async function _computeSha256Hex(rawInput) {
       const msg = _SEC_SALT + String(rawInput).trim();
@@ -1464,7 +1456,6 @@
           return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
         } catch (e) {}
       }
-      // Implémentation SHA-256 autonome (compatible contexte non-HTTPS / aperçu)
       function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }
       const K = [
         0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
@@ -1637,7 +1628,6 @@
         renderAdminMatrixTable();
         loadAdminDayEditor();
       } else {
-        // Verrouillage automatique dès qu'on quitte l'espace organisateur
         isAdminUnlocked = false;
         adminView.classList.add('hidden');
         gameView.classList.remove('hidden');
